@@ -9,7 +9,7 @@ Run several independent reviewers on one diff, reconcile their findings once, an
 
 ## 1. Target
 
-**Local mode** (no argument, or a branch name): detect the base the way `too-pr-description` does, then `git diff <base>...HEAD`.
+**Local mode** (no argument, or a branch name): `git diff origin/<base>...HEAD`. `<base>` is the first that answers: the branch's PR (`gh pr view --json baseRefName -q .baseRefName`), the remote's default branch (`git symbolic-ref --short refs/remotes/origin/HEAD`, minus `origin/`), or whichever of `main` / `master` exists on `origin`.
 
 **PR mode** (number or URL). The working directory must be a clone of the PR's repo; otherwise stop and say so.
 
