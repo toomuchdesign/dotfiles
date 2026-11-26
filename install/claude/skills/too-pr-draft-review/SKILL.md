@@ -29,7 +29,7 @@ body exactly as it will post:
 Callers (`too-1-by-1` via `pr-contract.md`, `too-pr-note`) hand over a
 directory and the target URL. Otherwise build one in the scratchpad from
 the conversation: the user's words verbatim, AI-raised points following
-"PR comments drafted by an agent" in `~/.claude/CLAUDE.md`.
+[comment-format.md](comment-format.md).
 
 ## Steps
 
