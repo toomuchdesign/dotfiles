@@ -13,10 +13,11 @@ Take a set of items and put each one to the user as its own decision, with enoug
 2. **Check each item** against its source: read the referenced code or document, and everything its card will quote, so later items don't wait on reads. Drop items that don't hold up and say which ones.
 3. **Importance:** if the source rates items (severity, priority, P1/P2, blocker/nit), map each to a meter: `▮▮▮ high`, `▮▮▯ medium`, `▮▯▯ low`. If it doesn't, show no meter.
 4. **Order** by what unblocks others first, then by importance.
-5. **Log:** create it once and print the path. When the source is a file, the log's first line is `source: <its absolute path>`, so a later session can find it:
+5. **Log:** create it once and print the path. When the source is a file, the log's first line is `source: <its absolute path>`, so a later session can find it. A `too-review-all` source keeps its log beside it, where `--since` looks:
 
    ```sh
-   log="$(mktemp -d "${TMPDIR:-/tmp}/1-by-1.XXXXXX")/decisions.md" ; printf '%s\n' "$log"
+   log="$(mktemp -d "$(dirname "$source")/1-by-1.XXXXXX")/decisions.md" ; printf '%s\n' "$log"  # too-review-all source
+   log="$(mktemp -d "${TMPDIR:-/tmp}/1-by-1.XXXXXX")/decisions.md" ; printf '%s\n' "$log"           # anything else
    ```
 
 6. **Mode:** `decide-first` (default) or `loop` if the user asked for it.
@@ -33,6 +34,8 @@ One item per message, always these sections in this order. The card is visible o
 ### <n>/<total> · <short name> · <meter, if any>
 
 > <the problem and its consequence in one line> **Pick: <option number>[, absorb | new].**
+
+<Origin and Since review 1 line, copied from the source when it has one>
 
 **Where**
 /absolute/path/file.ts:42

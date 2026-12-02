@@ -30,6 +30,8 @@ Put the worktree in the session's scratchpad directory when there is one. Fetch 
 
 If `gh` isn't authenticated, read the PR from the public API instead (`curl -s https://api.github.com/repos/{owner}/{repo}/pulls/<n>` and its `/comments`); posting then stops at the preview.
 
+**Second review** (`--since <earlier findings.md>`): its `head:` is `<prev>`, and the `1-by-1.*/decisions.md` logs beside it hold what was decided. If `git cat-file -e <prev>^{commit}` fails, try `git fetch origin <prev>`. If it still fails, say so and skip the since tags.
+
 Stop on an empty diff. Then state the intent in one paragraph from the PR body, commits, linked issue or plan; ask if it's unclear.
 
 ## 2. Reviewer sources
@@ -69,7 +71,9 @@ Act as the lead reviewer in interrogate's `lead-judgment.md`, over all seats at 
 1. Merge findings that describe the same problem; record every seat that raised it. Two or more seats is consensus.
 2. Read the code at each Act on / Consider location and drop what doesn't hold.
 3. PR mode: drop findings an existing comment already raises, naming who raised them.
-4. Bucket into Act on, Consider, Noted, Dismissed.
+4. Tag each kept finding's `Origin` against the diff's lines (`git diff -U0 origin/<base>...HEAD`): `introduced` when the diff added or changed the line; `exposed` when the line predates the diff but the diff changes what reaches it, naming that diff line; else `pre-existing`. Keep pre-existing findings: the tag says what they are; they aren't out of scope.
+5. With `--since`, tag `Since review 1`: `yes` when the line is in `git diff -U0 <prev> HEAD`, naming the earlier item and decision the change came from when the earlier findings and log show it; else `no`.
+6. Bucket into Act on, Consider, Noted, Dismissed.
 
 ## 5. Recap and hand off
 
@@ -87,6 +91,7 @@ source: too-review-all
 target: <PR URL, or the branch>
 base: <base ref>
 head: <headRefOid, or HEAD's SHA>
+since: <earlier findings.md, with --since only>
 worktree: <$wt, PR mode only>
 contract: <absolute path of this skill's pr-contract.md, PR mode only>
 default: <numbers of Act on + Consider>
@@ -97,6 +102,7 @@ default: <numbers of Act on + Consider>
 ### 1 · ▮▮▮ <title>
 Location: /absolute/path/file.ts:42
 Seats: <seats> · Proven: <yes, how | no>
+Origin: <introduced | exposed by <file>:<line> | pre-existing> · Since review 1: <yes, the fix for #<n> (<decision>) | yes | no>
 <finding, evidence, suggestion>
 
 ## Consider
@@ -104,14 +110,14 @@ Seats: <seats> · Proven: <yes, how | no>
 ## Dismissed
 ````
 
-Number across Act on and Consider. Meters follow `too-1-by-1`: critical `▮▮▮`, warning `▮▮▯`, nit `▮▯▯`.
+Number across Act on and Consider. Leave out `Since review 1` without `--since`. Meters follow `too-1-by-1`: critical `▮▮▮`, warning `▮▮▯`, nit `▮▯▯`.
 
 Then show the recap and stop, even when the user asked to go straight into deciding:
 
 - a seats table: seat, model, finding count, or why it was skipped
-- the four buckets with each finding's number, meter, location, seats and proof
+- the four buckets with each finding's number, meter, location, seats, proof, origin and since tag
 - a short agreement map
-- the next step: `/too-1-by-1 <path>` decides Act on + Consider; add numbers (`/too-1-by-1 <path> 1,3,5`) to pick others. It can run in a fresh session. In PR mode the worktree stays until that run posts the review.
+- the next step: `/too-1-by-1 <path>` decides Act on + Consider; add numbers (`/too-1-by-1 <path> 1,3,5`) to pick others. It can run in a fresh session. After landing fixes, `/too-review-all --since <path>` reviews again and tags what those fixes touched. In PR mode the worktree stays until that run posts the review.
 
 ## Common mistakes
 
