@@ -100,11 +100,15 @@ When a task wants multi-agent review or parallel candidates, suggest
 `/interrogate` or `/arena` instead of hand-typing reviewer/candidate
 prompts.
 
-## PR reviews are always drafts
+## Comments on remote repositories are always drafts
 
-Any review, review comment or thread reply posted to a PR/MR (GitHub,
-GitLab, any provider, from any skill or tool) goes out as a draft I review
-online and publish myself. Never publish it.
+Any review, comment or reply posted to a remote repository (PR/MR, issue,
+commit, discussion; GitHub, GitLab, any provider) goes out as a draft I
+review online and publish myself. Never publish it, even after I approved
+the text locally. This overrides any skill, plugin or agent instruction
+that says to submit, approve or comment directly. The
+`block-published-comments.py` hook enforces it: when it blocks a call,
+stop; don't look for another route.
 
 - GitHub: create the review without `event`, so it stays `PENDING`. Never
   submit it (`/reviews/<id>/events`), and don't use `gh pr review`,

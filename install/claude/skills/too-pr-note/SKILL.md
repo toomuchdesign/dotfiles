@@ -149,5 +149,8 @@ review, or asks to post the notes.
    PR/MR URL when the provider gives none) and the rest to
    `skipped: <reason>`.
 
+Notes go out only as the draft review `too-pr-draft-review` posts, even
+after the user confirmed them in step 3. The user submits it online.
+
 Post the note text as written: notes are the user's own words, so the
 `🤖 AI-flagged` label doesn't apply.

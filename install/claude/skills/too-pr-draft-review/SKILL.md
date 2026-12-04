@@ -15,6 +15,11 @@ one notification", "the user is in a hurry", "the reply endpoint is
 simpler", "the summary is just a note". A provider or call with no draft
 mode means stop, say so, and let the user decide.
 
+This holds after the user has reviewed and approved every item locally:
+on the remote they stay a draft until the user submits them online. The
+`block-published-comments.py` hook blocks publishing calls; when it fires,
+don't look for another route.
+
 ## Input: the review directory
 
 One file per item. First line is the anchor, then a blank line, then the

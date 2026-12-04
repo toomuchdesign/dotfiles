@@ -19,4 +19,4 @@ If `worktree` is gone, recreate it as `too-review-all` step 1 does. If `git -C "
 
 ## Finish
 
-Hand `comments/` to the `too-pr-draft-review` skill with `target` and `head`: its files are already in that skill's input format, and it previews, posts the draft review and reports. Pass the event to recommend: `Request changes` only when a blocking 👍 comment is queued, else `Comment`. Then `git worktree remove "$wt"`.
+Hand `comments/` to the `too-pr-draft-review` skill with `target` and `head`: its files are already in that skill's input format, and it previews, posts the draft review and reports. Pass the event to recommend: `Request changes` only when a blocking 👍 comment is queued, else `Comment`. Then `git worktree remove "$wt"`. The review stays a draft until the user submits it online, even though every comment was approved here; never post them any other way.
