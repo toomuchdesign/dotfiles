@@ -155,7 +155,9 @@ claude-skills-local:
 #
 # Hooks (install/claude/hooks/*) are symlinked the same way. The PreToolUse
 # entry in ~/.claude/settings.json wires block-destructive-default-branch.py
-# (matcher Bash: hard-blocks force-pushes and remote deletes of master/main).
+# (matcher Bash: hard-blocks force-pushes and remote deletes of master/main)
+# and block-published-comments.py (matchers Bash and mcp__.*: blocks comments
+# and reviews that would publish instead of staying drafts).
 # settings.json itself is machine-local (not tracked here), so on a fresh
 # install paste the settings block from README "Global instructions & hooks".
 claude-config:
