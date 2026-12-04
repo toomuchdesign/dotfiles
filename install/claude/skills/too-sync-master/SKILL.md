@@ -1,18 +1,18 @@
 ---
 name: too-sync-master
-description: Use for "/too-sync-master [rebase|merge]", "sync with master/main", "rebase on master", "merge master in", "update my branch", "my PR is behind / has conflicts". Brings the current branch up to date with its base, resolves conflicts (lockfiles and generated files included, any package manager), refreshes content derived from the code (generated files, line and commit references, hash-pinned docs), reruns lint and typecheck on the branch's files, then pushes.
+description: Use for "/too-sync-master [rebase|merge] [branch]", "sync with master/main", "rebase on master", "merge master in", "update my branch", "my PR is behind / has conflicts". Brings the current branch, or the one named, up to date with its base, resolves conflicts (lockfiles and generated files included, any package manager), refreshes content derived from the code (generated files, line and commit references, hash-pinned docs), reruns lint and typecheck on the branch's files, then pushes.
 ---
 
 # Sync with the base branch
 
-Bring the current branch up to date with its base branch and push it. There are two modes:
+Bring a branch up to date with its base branch and push it. There are two modes:
 
 | Mode     | Does                                   | Push                          | Pick it when                                                                       |
 | -------- | -------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------- |
 | `rebase` | Replays the branch on top of the base  | `git push --force-with-lease` | Nobody has reviewed yet, or the user wants linear history                          |
 | `merge`  | Adds one merge commit, history is kept | `git push`                    | Reviewers are on the PR: their comments and "changes since last review" stay valid |
 
-The mode comes from the argument. Without one, ask with `AskUserQuestion` (options `rebase` and `merge`, free text allowed) and don't guess.
+Arguments come in any order: `rebase` or `merge` is the mode, anything else is the branch to sync. Without a mode, ask with `AskUserQuestion` (options `rebase` and `merge`, free text allowed) and don't guess. Without a branch, sync the current one.
 
 Invoking the skill is the user's permission to rewrite and push this branch. That permission never covers the default branch.
 
@@ -26,6 +26,7 @@ gh pr view --json baseRefName,baseRepository,url 2>/dev/null
 ```
 
 - Stop if the working tree is dirty. Ask whether to commit or stash first; don't stash on your own.
+- If a branch was named and it isn't the current one, note the current branch, `git switch <branch>`, and rerun the commands above. If git refuses because the branch is checked out in another worktree, stop and say to run the skill there.
 - Note the starting SHA. It is the way back: `git reset --hard <sha>`.
 
 Never assume the base is called `master`. Find it, first match wins:
@@ -159,3 +160,5 @@ Open with **Check this** when a conflict had contradicting intents, or a hash-pi
 - Derived content: each generator run, and each reference or pinned doc updated, with the command used.
 - Each check run, with its command and result. List any failure that was already on the base.
 - Push result, or why it didn't push.
+
+If the skill switched branches, `git switch` back to the branch you started on once it finishes. If it stopped mid-rebase or mid-merge, stay put and say so.
