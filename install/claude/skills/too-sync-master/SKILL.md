@@ -37,12 +37,15 @@ Never assume the base is called `master`. Find it, first match wins:
 
 `<remote>` is the one hosting the base: `origin` normally, `upstream` in a fork whose PR targets the parent repo (match `baseRepository` against `git remote -v`). `<base>` and `<remote>` below mean the values found here. Stop if the current branch is the repo's default branch or `<base>` itself.
 
-Then fetch and see how far behind the branch is:
+Then fetch the base, fast-forward the local `<base>` branch to it, and see how far behind the branch is:
 
 ```sh
-git fetch <remote>
+git fetch <remote> +refs/heads/<base>:refs/remotes/<remote>/<base>
+git fetch <remote> <base>:<base>
 git log --oneline HEAD..<remote>/<base> | wc -l
 ```
+
+The explicit refspec updates `<remote>/<base>` even in a single-branch clone. The second fetch only fast-forwards: if the local `<base>` has commits of its own, or is checked out in another worktree, git refuses. Leave it alone then and mention it in the report. Always sync against `<remote>/<base>`, never the local `<base>`.
 
 If it is 0 commits behind, say so and stop.
 
@@ -150,6 +153,7 @@ Add `-u origin HEAD` when the branch has no upstream. If `--force-with-lease` is
 Open with **Check this** when a conflict had contradicting intents, or a hash-pinned doc's code changed meaning: one line each with the file, what each side wanted, what was picked, and how to flip it. Leave the heading out when there were none.
 
 - Mode, base, and the range: `<starting-sha>` → `<new-sha>`, N upstream commits pulled in.
+- Whether the local `<base>` was fast-forwarded, or why not.
 - Each conflict: file, what each side changed, how it was resolved.
 - Lockfiles regenerated, with the command used.
 - Derived content: each generator run, and each reference or pinned doc updated, with the command used.
