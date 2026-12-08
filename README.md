@@ -101,6 +101,7 @@ Defined in [`aliases.zsh`](./runcom/.oh-my-zsh/custom/aliases.zsh) and, for macO
 | pnpm       | `pn` · `pns` start · `pnd` dev · `pnr` run · `pni` install · `pnx` exec · `pui` update interactive                                                                                                                                                   |
 | yarn       | `yui` upgrade-interactive                                                                                                                                                                                                                            |
 | Docker     | `d` · `dps` ps · `dils` images · `dvls` volumes · `dcu`/`dcs`/`dcr` compose up/stop/restart                                                                                                                                                          |
+| Claude     | `claude` loads [`install/claude/settings.json`](./install/claude/settings.json) via `--settings`                                                                                                                                                     |
 | Network    | `ip` public IP · `ipl` local IP                                                                                                                                                                                                                      |
 | macOS      | `showdotfiles`/`hidedotfiles` · `desktopshow`/`desktophide` · `emptytrash`                                                                                                                                                                           |
 
@@ -171,61 +172,12 @@ The [`claude-config` Makefile target](./Makefile) symlinks the repo's Claude Cod
 | [`install/claude/CLAUDE.md`](./install/claude/CLAUDE.md) | `~/.claude/CLAUDE.md` | Machine-wide instructions Claude loads for every project (push guardrails, always-unslop/deslop, minimal output, PR/issue comments and reviews posted only as drafts, 🤖 labels on AI-raised PR comments, reading other cmux panes, folder-scoped commit identity, project notes kept in untracked skills)    |
 | [`install/claude/hooks/`](./install/claude/hooks/)       | `~/.claude/hooks/`    | Agent hooks: `block-destructive-default-branch.py` hard-blocks force-pushes and remote deletes of `master`/`main`; `block-published-comments.py` blocks any comment, reply or review that would publish on GitHub/GitLab/Bitbucket (`gh`, `glab`, `curl`, code-host MCP tools), so they only go out as drafts |
 
-A hook only fires once it's wired in `~/.claude/settings.json`. `settings.json` is machine-local and **not tracked here**, so on a fresh install merge this into it by hand:
-
-```json
-{
-  "timeFormat": "%d-%m-%Y %H:%M:%S",
-  "permissions": {
-    "deny": [
-      "Read(~/.ssh/**)",
-      "Edit(~/.ssh/**)",
-      "Read(~/.aws/**)",
-      "Edit(~/.aws/**)",
-      "Read(~/.npmrc)",
-      "Edit(~/.npmrc)",
-      "Read(~/.config/gh/**)",
-      "Edit(~/.config/gh/**)"
-    ],
-    "ask": [
-      "Bash(gh pr review *)",
-      "Bash(gh pr comment *)",
-      "Bash(glab mr note *)",
-      "Bash(glab mr approve *)"
-    ]
-  },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/block-destructive-default-branch.py\""
-          },
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/block-published-comments.py\""
-          }
-        ]
-      },
-      {
-        "matcher": "mcp__.*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/block-published-comments.py\""
-          }
-        ]
-      }
-    ]
-  }
-}
-```
+The portable part of the global Claude Code settings lives in [`install/claude/settings.json`](./install/claude/settings.json). The `claude` alias in [`aliases.zsh`](./runcom/.oh-my-zsh/custom/aliases.zsh) loads it with `--settings` on top of the machine-local `~/.claude/settings.json`; list settings (`permissions`, `hooks`) from both files are combined. Claude started outside zsh (desktop app, IDE extensions) doesn't load it.
 
 - `timeFormat` puts the date on Claude Code's per-turn `done` line.
 - `permissions.deny` stops agents reading or editing SSH keys, AWS credentials and the npm and `gh` tokens.
 - `permissions.ask` makes Claude Code ask before `gh`/`glab` commands that publish PR/MR feedback at once (they have no draft mode), even in auto mode. Draft reviews go through `too-pr-draft-review`.
+- `autoMode.allow` lets auto mode run `git push --force-with-lease` on your own feature branch after a rebase or amend you asked for, without the `!` hand-off. `$defaults` keeps the built-in allow rules.
 - The `PreToolUse` hook wires the push guard.
 
 ## Post-install

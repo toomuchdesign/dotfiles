@@ -1,0 +1,53 @@
+{
+  "timeFormat": "%d-%m-%Y %H:%M:%S",
+  "permissions": {
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Edit(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Edit(~/.aws/**)",
+      "Read(~/.npmrc)",
+      "Edit(~/.npmrc)",
+      "Read(~/.config/gh/**)",
+      "Edit(~/.config/gh/**)"
+    ],
+    "ask": [
+      "Bash(gh pr review *)",
+      "Bash(gh pr comment *)",
+      "Bash(glab mr note *)",
+      "Bash(glab mr approve *)"
+    ]
+  },
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Own Feature Branch Force-With-Lease: `git push --force-with-lease` (with or without `=<ref>` or `--force-if-includes`) to a non-default branch of the session's repo is allowed when it publishes a rewrite of that branch's history done for the user's request (rebase, amend, fixup, absorb, sync with base), and every commit it replaces on the remote is authored by the local git user. Never covers master, main or the default branch, a bare `--force`, `-f` or `+refspec`, or a branch with commits from other authors."
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/block-destructive-default-branch.py\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/block-published-comments.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/block-published-comments.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

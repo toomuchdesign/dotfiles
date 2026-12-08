@@ -158,8 +158,8 @@ claude-skills-local:
 # (matcher Bash: hard-blocks force-pushes and remote deletes of master/main)
 # and block-published-comments.py (matchers Bash and mcp__.*: blocks comments
 # and reviews that would publish instead of staying drafts).
-# settings.json itself is machine-local (not tracked here), so on a fresh
-# install paste the settings block from README "Global instructions & hooks".
+# Those settings live in install/claude/settings.json, loaded by the `claude`
+# alias with --settings; ~/.claude/settings.json stays machine-local.
 claude-config:
 	mkdir -p "$(CLAUDE_DIR)" "$(CLAUDE_HOOKS_DIR)"
 	ln -sfn "$(DOTFILES_DIR)/install/claude/CLAUDE.md" "$(CLAUDE_DIR)/CLAUDE.md"

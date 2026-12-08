@@ -69,3 +69,6 @@ alias drmf='docker remove --force'
 alias dcu='docker compose up'
 alias dcr='docker compose restart'
 alias dcs='docker compose stop'
+
+# Claude Code: load the tracked global settings on top of ~/.claude/settings.json
+alias claude='claude --settings "$HOME/.dotfiles/install/claude/settings.json"'
