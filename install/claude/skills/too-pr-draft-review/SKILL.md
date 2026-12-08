@@ -48,14 +48,17 @@ the conversation: the user's words verbatim, AI-raised points following
    side. Outside the diff: move it into the summary with a permalink at the
    head. A ```` ```suggestion ```` replaces every line the comment covers:
    if the body suggests fewer lines than the range, flag it.
+   In every body, join hard-wrapped lines (one line per paragraph or list
+   item) and turn shorthand references (`#123`, `owner/repo#123`, a bare
+   SHA) into full clickable URLs. Wording stays as written.
 4. **Repeats.** List existing threads; flag items that repeat one and
    offer a `reply` instead.
 5. **Preview.** Show every item as it will post, with its final anchor, and
    what moved and why. Post only after the user says go. A caller that
    already showed the same items and got a go skips this.
 6. **Post** as the provider file says. One draft review per run.
-7. **Report.** The PR/MR link, each item's URL where the provider gives
-   one, what was moved or skipped, and:
+7. **Report.** The PR/MR link and each item's link where the provider gives
+   one, as full URLs, what was moved or skipped, and:
    "The review is a draft waiting for you to submit." Callers that pass
    an event recommendation (e.g. `Request changes`) get it repeated here.
 

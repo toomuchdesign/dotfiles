@@ -153,4 +153,8 @@ Notes go out only as the draft review `too-pr-draft-review` posts, even
 after the user confirmed them in step 3. The user submits it online.
 
 Post the note text as written: notes are the user's own words, so the
-`🤖 AI-flagged` label doesn't apply.
+`🤖 AI-flagged` label doesn't apply. Only the formatting changes: one line
+per paragraph or list item with no hard wraps, and every reference (PR,
+issue, commit, task, file) as a full clickable URL instead of a shorthand
+like `#123`, `owner/repo#123` or a bare SHA. The same goes for the PR and
+comment links in replies to the user.

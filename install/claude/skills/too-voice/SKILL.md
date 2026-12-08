@@ -29,7 +29,7 @@ Drawn from ~330 of the writer's public GitHub comments (2021–2026).
   be missing some obvious element :)". `👍` to confirm something is done,
   `✌️` as a friendly sign-off; `❤`, `🙌`, `🙇` rarely.
 - **Length:** one line when it's enough ("Branch rebased :)", "PR ready for
-  another review 👍", "Superseded by #…"). Longer posts get structure:
+  another review 👍", "Superseded by <PR URL>"). Longer posts get structure:
   `###` headings, bullets, numbered points, links to the exact lines.
 - **Connectives:** "BTW", "That said,", "In the meanwhile", "In other
   words:", "As for…", "Back to…", "Eg:".
@@ -73,5 +73,10 @@ If the user pastes a Slack thread, use the writer's lines as extra samples:
   purpose.
 - Match the channel: Slack short and informal, PR comment direct, email
   fuller.
+- Write each paragraph and list item on one line, with no hard wraps. Break
+  a line only where the message has a new line.
+- Every PR, issue, commit, task or file reference is a full clickable URL,
+  bare or as `[text](https://…)`. Never a shorthand like `#123`,
+  `owner/repo#123` or a bare SHA, which only some renderers link.
 - Finish with the `pstack:unslop` pass. Its rules win over the voice only for
   AI tells, never for the writer's own phrasing.

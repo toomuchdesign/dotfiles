@@ -51,8 +51,8 @@ just a Summary. Never pad.
 
 - **Summary**: always. 1-3 sentences: what the PR introduces and the
   problem it solves.
-- **Motivation & context**: when the why isn't obvious. `Closes #123` if an
-  issue exists.
+- **Motivation & context**: when the why isn't obvious.
+  `Closes https://github.com/<owner>/<repo>/issues/123` if an issue exists.
 - **Changes**: several notable changes, in the reader's domain language,
   not file by file.
 - **How to review**: when the branch has a clean multi-commit history: the
@@ -66,8 +66,12 @@ just a Summary. Never pad.
   design.
 - **Open points**: questions for the reviewer before merge.
 
-Use `##` headings. Don't hard-wrap prose: one line per paragraph, GitHub
-wraps it. Short paragraphs, one idea each.
+Use `##` headings. Don't hard-wrap prose: one line per paragraph or list
+item, GitHub wraps it. Short paragraphs, one idea each.
+
+Every issue, PR, commit, task or file reference is a full clickable URL,
+bare or as `[text](https://…)`. Never a shorthand like `#123`,
+`owner/repo#123` or a bare SHA. Code gets a permalink at a fixed commit.
 
 For a single step that's hard to grasp from the diff, add a callout right
 where it's needed, written the way the `bro` skill talks. Use it sparingly:
